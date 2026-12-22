@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
-import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ArrowDown, ArrowRight } from "lucide-react";
+import { SIGNUP_URL } from "@/lib/links";
 
 const META = ["Encrypted in use", "Encrypted at rest", "Attestation verifiable", "AMD SEV-SNP"];
 
@@ -61,14 +61,14 @@ export default function Hero() {
           transition={{ duration: 0.7, delay: 0.2 }}
           className="flex flex-col sm:flex-row gap-3.5 justify-center sm:max-w-md mx-auto mb-8"
         >
-          <Link href="/get-started" className="flex-1 sm:flex-none">
+          <a href={SIGNUP_URL} className="flex-1 sm:flex-none">
             <Button
               size="lg"
               className="w-full sm:w-auto h-14 px-8 rounded-full text-[15px] font-mono bg-primary text-primary-foreground border-none hover:bg-primary/90 hover:shadow-[0_0_28px_hsla(190,90%,50%,0.45)] hover:-translate-y-0.5 transition-all"
             >
-              Request access <ArrowRight className="ml-1" />
+              Get started <ArrowRight className="ml-1" />
             </Button>
-          </Link>
+          </a>
           <a href="#how-it-works" className="flex-1 sm:flex-none">
             <Button
               size="lg"

@@ -14,7 +14,7 @@ $ enclava deploy myapp ghcr.io/me/app:latest
 ▸ live at https://myapp.enclava.dev
 ```
 
-[Request access](/get-started.md)
+[Create account](https://app.enclava.dev/login/register)
 
 ## The deploy engine (for infrastructure providers)
 

@@ -1,119 +1,30 @@
-import { useState } from "react";
 import Navbar from "@/components/landing/Navbar";
 import Footer from "@/components/landing/Footer";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { ArrowRight, Loader2, Check, Terminal, Cloud } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
-import { submitLead } from "@/lib/leads";
-
-function WaitlistForm({ source }: { source: string }) {
-  const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
-  const [errorMsg, setErrorMsg] = useState("");
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email.trim()) return;
-    setStatus("loading");
-    setErrorMsg("");
-    try {
-      const result = await submitLead(email, source);
-      if (result.status === "ok") {
-        setStatus("success");
-        setEmail("");
-      } else {
-        setStatus("error");
-        setErrorMsg(result.message || "Something went wrong. Please try again.");
-      }
-    } catch {
-      setStatus("error");
-      setErrorMsg("Network error. Please try again.");
-    }
-  };
-
-  if (status === "success") {
-    return (
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        className="space-y-3"
-      >
-        <div className="flex items-center gap-3 text-primary">
-          <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center">
-            <Check className="w-4 h-4" />
-          </div>
-          <span className="font-mono text-sm">You're on the list.</span>
-        </div>
-        <a
-          href="https://cal.com/aljaz/enclava"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Button
-            variant="outline"
-            className="w-full h-12 rounded-none text-sm border-white/10 hover:bg-white/5 hover:text-white transition-all font-mono"
-          >
-            Book a 1:1 (optional)
-          </Button>
-        </a>
-      </motion.div>
-    );
-  }
-
-  return (
-    <form onSubmit={handleSubmit} className="space-y-3">
-      <Input
-        type="email"
-        placeholder="you@company.com"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-        disabled={status === "loading"}
-        className="h-12 px-4 rounded-none text-sm bg-white/5 border-white/10 text-white placeholder:text-muted-foreground focus:border-primary focus:ring-primary font-mono"
-      />
-      <Button
-        type="submit"
-        disabled={status === "loading" || !email.trim()}
-        className="w-full h-12 rounded-none text-sm bg-primary text-background hover:bg-primary/90 transition-all font-mono disabled:opacity-50"
-      >
-        {status === "loading" ? (
-          <Loader2 className="w-4 h-4 animate-spin" />
-        ) : (
-          <>
-            Get access <ArrowRight className="ml-2 w-4 h-4" />
-          </>
-        )}
-      </Button>
-      <AnimatePresence>
-        {status === "error" && (
-          <motion.p
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            className="text-red-400 text-xs font-mono"
-          >
-            {errorMsg}
-          </motion.p>
-        )}
-      </AnimatePresence>
-    </form>
-  );
-}
+import { ArrowRight, Terminal, Cloud } from "lucide-react";
+import { motion } from "framer-motion";
+import { SIGNUP_URL } from "@/lib/links";
 
 const paths = [
   {
     icon: Terminal,
     eyebrow: "Path 01",
     title: "Deploy your first app",
-    body: "Request access to the hosted platform. Push a container, get a confidential application running on a TLS endpoint. The fastest way to see what Enclava actually does.",
+    body: "Create an account on the hosted platform. Push a container, get a confidential application running on a TLS endpoint. The fastest way to see what Enclava actually does.",
     bullets: [
-      "Invite-only early access",
+      "Open to everyone, no invite needed",
       "CPU containers on AMD SEV-SNP — bring any OCI image",
       "TLS, custom domains, encrypted volumes included",
       "Public attestation per deploy",
     ],
-    cta: <WaitlistForm source="get-started-deploy" />,
-    note: "Capacity is limited. Request access and we'll get back to you.",
+    cta: (
+      <a href={SIGNUP_URL} className="block">
+        <Button className="w-full h-12 rounded-none text-sm bg-primary text-background hover:bg-primary/90 transition-all font-mono">
+          Create account <ArrowRight className="ml-2 w-4 h-4" />
+        </Button>
+      </a>
+    ),
+    note: "Sign up with Google, GitHub, email or Nostr.",
   },
   {
     icon: Cloud,
@@ -252,7 +163,7 @@ export default function GetStarted() {
               </h2>
               <ol className="space-y-4 border-l border-primary/30 pl-6">
                 {[
-                  "We get back to you with access and a quickstart link.",
+                  "You create an account and pick a plan.",
                   "You install the CLI and run enclava deploy with any container.",
                   "Your app boots inside a TEE with TLS and a public URL.",
                   "You verify the attestation, share it with your team, ship.",

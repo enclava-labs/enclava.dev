@@ -68,7 +68,7 @@ const pages: Record<string, PageMeta> = {
   "/get-started": {
     title: "Deploy Your First Confidential App" + SUFFIX,
     description:
-      "Two ways to start with Enclava: request hosted access to the managed platform, or self-host the open-source engine on your own SEV-SNP hardware.",
+      "Two ways to start with Enclava: sign up for the managed platform, or self-host the open-source engine on your own SEV-SNP hardware.",
   },
   "/blog": {
     title: "Blog" + SUFFIX,

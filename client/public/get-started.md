@@ -1,12 +1,12 @@
 # Get Started with Enclava.dev
 
-> Two paths: request hosted access, or run the open-source engine yourself.
+> Two paths: sign up for the hosted platform, or run the open-source engine yourself.
 
-## Hosted platform (invite-only early access)
+## Hosted platform
 
-Request access to the managed confidential applications platform. Push a container, get a confidential application. CPU containers on AMD SEV-SNP only for now. Capacity is limited. Request access and we'll get back to you.
+Open to everyone. Create an account, pick a plan and deploy on the managed confidential applications platform. Push a container, get a confidential application. CPU containers on AMD SEV-SNP only for now.
 
-[Request access](https://enclava.dev/get-started)
+[Create account](https://app.enclava.dev/login/register)
 
 ## Self-host the engine
 

@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import { SIGNUP_URL } from "@/lib/links";
 
 export default function Navbar() {
   return (
@@ -33,14 +34,14 @@ export default function Navbar() {
         </a>
       </div>
 
-      <Link href="/get-started">
+      <a href={SIGNUP_URL}>
         <Button
           size="sm"
           className="rounded-full font-mono text-sm h-10 px-5 bg-primary text-primary-foreground border-none hover:bg-primary/90 hover:shadow-[0_0_28px_hsla(190,90%,50%,0.45)] transition-all"
         >
-          Request access <ArrowRight className="!size-3.5" />
+          Get started <ArrowRight className="!size-3.5" />
         </Button>
-      </Link>
+      </a>
     </nav>
   );
 }

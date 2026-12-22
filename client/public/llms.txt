@@ -15,7 +15,7 @@ Markdown for agents: send `Accept: text/markdown` on any page for its markdown v
 
 - [Platform](/platform): Hosted PaaS and open-source CAP engine
 - [Use cases](/use-cases): Agents, regulated SaaS, encrypted databases, and more
-- [Get started](/get-started.md): Request hosted access or self-host the engine
+- [Get started](/get-started.md): Sign up for the hosted platform or self-host the engine
 
 ## Blog
 

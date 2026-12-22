@@ -6,10 +6,10 @@ import PlatformBento from "@/components/landing/PlatformBento";
 import Services from "@/components/landing/Services";
 import StatsQuote from "@/components/landing/StatsQuote";
 import Footer from "@/components/landing/Footer";
-import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
+import { SIGNUP_URL } from "@/lib/links";
 
 function FinalCTA() {
   return (
@@ -41,7 +41,7 @@ function FinalCTA() {
           transition={{ duration: 0.7, delay: 0.1 }}
           className="mt-6 md:mt-7 text-muted-foreground text-lg max-w-md mx-auto"
         >
-          Early access is open. Bring a workload that can't leak.
+          Open to everyone. Bring a workload that can't leak.
         </motion.p>
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -50,14 +50,14 @@ function FinalCTA() {
           transition={{ duration: 0.7, delay: 0.2 }}
           className="mt-10 flex flex-col sm:flex-row gap-3.5 justify-center"
         >
-          <Link href="/get-started">
+          <a href={SIGNUP_URL}>
             <Button
               size="lg"
               className="w-full sm:w-auto h-14 px-8 rounded-full text-[15px] font-mono bg-primary text-primary-foreground border-none hover:bg-primary/90 hover:shadow-[0_0_28px_hsla(190,90%,50%,0.45)] hover:-translate-y-0.5 transition-all"
             >
-              Request access <ArrowRight className="ml-1" />
+              Get started <ArrowRight className="ml-1" />
             </Button>
-          </Link>
+          </a>
           <a href="https://docs.enclava.dev">
             <Button
               size="lg"

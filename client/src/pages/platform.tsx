@@ -4,6 +4,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Terminal, Server, Lock, Layers, GitBranch, Network } from "lucide-react";
 import { motion } from "framer-motion";
+import { SIGNUP_URL } from "@/lib/links";
 
 const capabilities = [
   {
@@ -128,11 +129,11 @@ export default function Platform() {
                   <span className="block"><span className="text-primary">$</span> enclava deploy myapp ghcr.io/me/app:latest</span>
                   <span className="block text-secondary">▸ live at https://myapp.enclava.dev</span>
                 </pre>
-                <Link href="/get-started">
+                <a href={SIGNUP_URL}>
                   <Button className="rounded-none font-mono bg-primary text-background hover:bg-primary/90 h-12 px-6">
-                    Request access <ArrowRight className="ml-2 w-4 h-4" />
+                    Get started <ArrowRight className="ml-2 w-4 h-4" />
                   </Button>
-                </Link>
+                </a>
               </motion.div>
 
               <motion.div
