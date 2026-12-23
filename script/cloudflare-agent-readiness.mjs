@@ -13,8 +13,7 @@
  *      sends Accept: text/markdown. This replaces Cloudflare's built-in
  *      `content_converter` setting, which is Pro+ only.
  *
- * Keep the Link value in sync with AGENT_LINK_HEADER in server/static.ts and
- * the <link> tags in client/src/seo.ts.
+ * Keep the Link value in sync with the <link> tags in client/src/seo.ts.
  *
  * Usage:
  *   CLOUDFLARE_API_TOKEN=... node script/cloudflare-agent-readiness.mjs [--enable-proxy]

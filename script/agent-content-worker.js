@@ -10,9 +10,8 @@
  * just an internal rewrite to the twin plus negotiation-relevant headers.
  *
  * Deployed by script/cloudflare-agent-readiness.mjs on route `enclava.dev/*`.
- * Mirrored in Express by server/static.ts — keep the three in sync:
+ * Keep the two in sync:
  *   - mdTwin() mapping below
- *   - mdTwin() + wantsMarkdown() in server/static.ts
  *   - the .md twins in client/public/
  *
  * Behaviour:

@@ -1,5 +1,3 @@
-import fm from "front-matter";
-
 interface FrontMatter {
   title?: string;
   date?: string;
@@ -26,8 +24,24 @@ const blogFiles = import.meta.glob("../../content/blog/*.md", {
   eager: true,
 }) as Record<string, string>;
 
+// Front matter is flat `key: value` lines (optionally double-quoted) plus `- item` lists.
+function parseFrontMatter(raw: string): { attributes: FrontMatter; body: string } {
+  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+  if (!match) return { attributes: {}, body: raw };
+  const unquote = (v: string) => (v.startsWith('"') ? JSON.parse(v) : v);
+  const attributes: Record<string, string | string[]> = {};
+  let key = "";
+  for (const line of match[1].split(/\r?\n/)) {
+    const item = line.match(/^\s*-\s+(.+?)\s*$/);
+    const pair = line.match(/^(\w+):\s*(.*?)\s*$/);
+    if (item) (attributes[key] as string[]).push(unquote(item[1]));
+    else if (pair) attributes[(key = pair[1])] = pair[2] ? unquote(pair[2]) : [];
+  }
+  return { attributes, body: match[2] };
+}
+
 function parsePost(filename: string, raw: string): BlogPost {
-  const { attributes, body } = fm<FrontMatter>(raw);
+  const { attributes, body } = parseFrontMatter(raw);
 
   // Extract slug from filename (e.g., ../../content/blog/my-post.md -> my-post)
   const slug = attributes.slug || filename.replace(/^.*\/content\/blog\//, "").replace(/\.md$/, "");

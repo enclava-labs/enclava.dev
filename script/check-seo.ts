@@ -54,8 +54,7 @@ for (const [route, file] of Object.entries(routes)) {
   }
 
   // Markdown for Agents: every page must have a prerendered .md twin so
-  // Accept: text/markdown negotiation (Express middleware + Cloudflare
-  // worker) never falls through to HTML.
+  // Accept: text/markdown negotiation (Cloudflare worker) never falls through to HTML.
   const twin =
     route === "/" ? "index.md" : route === "/blog" ? "blog/index.md" : `${route.slice(1)}.md`;
   const twinPath = path.join(out, twin);

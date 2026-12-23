@@ -4,7 +4,6 @@ import { Link, useParams, Redirect } from "wouter";
 import { getPostBySlug } from "@/lib/blog";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import rehypeHighlight from "rehype-highlight";
 import { ArrowLeft, Calendar, User } from "lucide-react";
 
 export default function BlogPost() {
@@ -72,7 +71,6 @@ export default function BlogPost() {
               <div className="prose prose-invert prose-lg max-w-none">
                 <ReactMarkdown
                   remarkPlugins={[remarkGfm]}
-                  rehypePlugins={[rehypeHighlight]}
                   components={{
                     h1: ({ children }) => (
                       <h1 className="text-3xl font-display font-bold text-white mt-12 mb-6">
