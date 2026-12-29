@@ -9,8 +9,8 @@ The same workflow you have on a normal cloud, but the cloud can't see your data.
 Install `enclava`, point it at a container image, and your app is running in a hardware TEE with TLS, attested release, and encrypted volumes — in one command.
 
 ```
-$ brew install enclava
-$ enclava deploy myapp ghcr.io/me/app:latest
+$ curl -fsSL https://raw.githubusercontent.com/enclava-labs/cap/main/scripts/install.sh | bash
+$ enclava deploy --image ghcr.io/me/app@sha256:<digest>
 ▸ live at https://myapp.enclava.dev
 ```
 
